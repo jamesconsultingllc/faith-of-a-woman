@@ -35,4 +35,6 @@ use the editor.
 
 - Use TanStack Start file routes with shared presentation in src/components; the root layout owns navigation and footer to keep both pages consistent.
 - Keep this book site static, without app-owned storage, sign-in, analytics or forms, to honor its privacy requirements.
-- Bundle Noto Serif and Open Sans locally and serve original uploaded images through Lovable asset pointers, avoiding external font requests and media copies in Git.
+- Keep fonts and images as real files in src/assets and import them. Do not use Lovable asset pointers (`*.asset.json`, `/__l5e/` URLs): only Lovable hosting serves them, so they are missing on Cloudflare.
+- src/lib/security-headers.ts owns the Content Security Policy and security headers. Add no inline styles, inline event handlers or third-party scripts, fonts or images; the policy blocks them. Repeat any change to the shared headers in public/_headers.
+- Meet WCAG 2.1 AA: 4.5:1 text contrast, 44px touch targets, visible focus, no text under 14px and body text of at least 16px.

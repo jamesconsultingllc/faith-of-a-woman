@@ -1,6 +1,6 @@
-import book from "../assets/book-cover.asset.json";
+import bookImage from "../assets/book-cover.jpg";
 const origin = "https://www.faithofawoman.com";
-const image = `${origin}${book.url}`;
+const image = `${origin}${bookImage}`;
 const person = {
   "@type": "Person",
   "@id": `${origin}/about#christine`,

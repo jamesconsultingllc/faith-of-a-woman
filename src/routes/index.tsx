@@ -82,8 +82,8 @@ function Index() {
             <img
               src={portraitImage}
               alt="Rudy and Christine James smiling together"
-              width="768"
-              height="768"
+              width="641"
+              height="800"
               loading="lazy"
             />
             <figcaption>Christine and her husband, Rudy</figcaption>

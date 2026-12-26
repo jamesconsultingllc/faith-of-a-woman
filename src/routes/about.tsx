@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { portraitImage, ClosingSection, TextLink } from "../components/book-site";
+import { portraitImage, ClosingSection, NewTabHint, TextLink } from "../components/book-site";
 import { pageHead } from "../lib/book-metadata";
 export const Route = createFileRoute("/about")({ head: () => pageHead(true), component: About });
 function About() {
@@ -25,8 +25,8 @@ function About() {
             <img
               src={portraitImage}
               alt="Christine James with her husband and fellow senior pastor, Rudy"
-              width="768"
-              height="768"
+              width="641"
+              height="800"
               fetchPriority="high"
             />
             <figcaption>Christine and Rudy James</figcaption>
@@ -102,6 +102,7 @@ function About() {
             rel="noopener noreferrer"
           >
             Explore the book on Amazon
+            <NewTabHint />
             <ArrowUpRight size={18} aria-hidden="true" />
           </a>
         </div>

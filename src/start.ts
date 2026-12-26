@@ -1,8 +1,16 @@
 import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/react-start";
 
 import { renderErrorPage } from "./lib/error-page";
+import { createNonce, withSecurityHeaders } from "./lib/security-headers";
 
-const errorMiddleware = createMiddleware().server(async ({ next }) => {
+// Runs first: the router reads the nonce from this context, so it must match the header.
+const securityMiddleware = createMiddleware().server(async ({ next }) => {
+  const nonce = createNonce();
+  const result = await next({ context: { nonce } });
+  return { ...result, response: withSecurityHeaders(result.response, nonce) };
+});
+
+const errorMiddleware = createMiddleware().server(async ({ next, context }) => {
   try {
     return await next();
   } catch (error) {
@@ -10,7 +18,7 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
       throw error;
     }
     console.error(error);
-    return new Response(renderErrorPage(), {
+    return new Response(renderErrorPage((context as { nonce?: string } | undefined)?.nonce ?? ""), {
       status: 500,
       headers: { "content-type": "text/html; charset=utf-8" },
     });
@@ -31,5 +39,5 @@ const csrfMiddleware = createCsrfMiddleware({
 // user-managed Supabase project is connected, no middleware here sets Authorization, and the
 // project did not intentionally replace it.
 export const startInstance = createStart(() => ({
-  requestMiddleware: [errorMiddleware, csrfMiddleware],
+  requestMiddleware: [securityMiddleware, errorMiddleware, csrfMiddleware],
 }));

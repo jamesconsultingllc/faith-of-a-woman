@@ -34,7 +34,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.8;
 }
 h1,
@@ -99,14 +99,14 @@ main:focus {
 }
 .wordmark {
   font-family: var(--font-serif);
-  font-size: 23px;
+  font-size: 1.4375rem;
   color: var(--deep);
   line-height: 1.25;
 }
 .wordmark span {
   display: block;
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 0.875rem;
   letter-spacing: 0.1em;
   margin-top: 6px;
   color: var(--muted-foreground);
@@ -122,7 +122,7 @@ nav a {
   justify-content: center;
   min-height: 44px;
   gap: 8px;
-  font-size: 14px;
+  font-size: 1rem;
 }
 .nav-active {
   color: var(--primary);
@@ -173,7 +173,7 @@ nav a {
   margin-bottom: 23px;
 }
 .hero-copy h1 {
-  font-size: 76px;
+  font-size: 4.75rem;
   line-height: 1.12;
   letter-spacing: -2.6px;
 }
@@ -183,18 +183,18 @@ nav a {
 }
 .hero-subtitle {
   font-family: var(--font-serif);
-  font-size: 23px;
+  font-size: 1.4375rem;
   line-height: 1.6;
   margin-top: 23px;
 }
 .byline {
-  font-size: 16px;
+  font-size: 1rem;
   margin-top: 16px;
   color: var(--gold-light);
 }
 .hero-description {
   margin-top: 28px;
-  font-size: 15px;
+  font-size: 1rem;
   line-height: 1.9;
   color: color-mix(in oklch, var(--background) 84%, var(--deep));
 }
@@ -205,7 +205,7 @@ nav a {
   margin-top: 28px;
 }
 .button {
-  font-size: 13px;
+  font-size: 0.875rem;
   font-weight: 600;
   min-height: 49px;
   padding: 12px 17px;
@@ -232,7 +232,7 @@ nav a {
   background: color-mix(in oklch, var(--background) 8%, var(--deep));
 }
 .amazon-note {
-  font-size: 12px;
+  font-size: 0.875rem;
   margin-top: 15px;
   color: color-mix(in oklch, var(--background) 70%, var(--deep));
 }
@@ -258,11 +258,10 @@ nav a {
 .book-caption {
   display: block;
   font-family: var(--font-serif);
-  font-size: 12px;
+  font-size: 0.875rem;
   font-style: italic;
   color: var(--gold-light);
   margin-top: 28px;
-  white-space: nowrap;
 }
 .section-inner {
   max-width: 1120px;
@@ -289,12 +288,12 @@ nav a {
   margin-bottom: 21px;
 }
 h2 {
-  font-size: 34px;
+  font-size: 2.125rem;
   letter-spacing: -0.8px;
   color: var(--deep);
 }
 .learning-heading p {
-  font-size: 14px;
+  font-size: 1rem;
   color: var(--muted-foreground);
   margin-top: 20px;
 }
@@ -310,7 +309,7 @@ h2 {
   gap: 19px;
   border-bottom: 1px solid var(--border);
   padding: 17px 0;
-  font-size: 15px;
+  font-size: 1rem;
   line-height: 1.6;
 }
 .learning-list li:last-child {
@@ -319,7 +318,7 @@ h2 {
 .list-number {
   color: var(--primary);
   font-family: var(--font-serif);
-  font-size: 19px;
+  font-size: 1.1875rem;
 }
 .learning-list svg {
   color: var(--primary);
@@ -339,7 +338,7 @@ h2 {
   border-radius: 3px;
 }
 figcaption {
-  font-size: 12px;
+  font-size: 0.875rem;
   color: var(--muted-foreground);
   margin-top: 13px;
   text-align: center;
@@ -347,7 +346,7 @@ figcaption {
 .author-copy p {
   margin-top: 22px;
   color: var(--muted-foreground);
-  font-size: 15px;
+  font-size: 1rem;
 }
 .text-link {
   display: inline-flex;
@@ -355,7 +354,7 @@ figcaption {
   gap: 10px;
   min-height: 44px;
   margin-top: 22px;
-  font-size: 14px;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--primary);
   border-bottom: 1px solid var(--border);
@@ -382,14 +381,14 @@ figcaption {
 }
 .closing-inner h2 {
   color: var(--background);
-  font-size: 35px;
+  font-size: 2.1875rem;
 }
 .closing-inner p {
-  font-size: 14px;
+  font-size: 1rem;
   margin-top: 16px;
 }
 .closing-inner .edition-details {
-  font-size: 12px;
+  font-size: 0.875rem;
   margin-top: 17px;
   color: var(--gold-light);
 }
@@ -409,12 +408,12 @@ figcaption {
 }
 .footer-brand {
   font-family: var(--font-serif);
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 .footer-brand span {
   display: block;
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 0.875rem;
   margin-top: 3px;
   color: var(--gold-light);
 }
@@ -422,7 +421,8 @@ figcaption {
   gap: 26px;
 }
 .site-footer nav a {
-  font-size: 12px;
+  white-space: nowrap;
+  font-size: 0.875rem;
 }
 .footer-bottom {
   max-width: 1048px;
@@ -432,7 +432,7 @@ figcaption {
   display: flex;
   justify-content: space-between;
   gap: 20px;
-  font-size: 11px;
+  font-size: 0.875rem;
   color: color-mix(in oklch, var(--background) 74%, var(--deep));
 }
 .about-hero {
@@ -447,7 +447,7 @@ figcaption {
   padding-bottom: 65px;
 }
 .about-hero h1 {
-  font-size: 55px;
+  font-size: 3.4375rem;
   color: var(--deep);
   letter-spacing: -1.8px;
 }
@@ -456,12 +456,12 @@ figcaption {
 }
 .about-intro {
   font-family: var(--font-serif);
-  font-size: 20px;
+  font-size: 1.25rem;
   line-height: 1.8;
   margin-top: 25px;
 }
 .about-hero p + p {
-  font-size: 14px;
+  font-size: 1rem;
   color: var(--muted-foreground);
   margin-top: 20px;
 }
@@ -476,12 +476,12 @@ figcaption {
   padding-bottom: 75px;
 }
 .calling-section h2 {
-  font-size: 29px;
+  font-size: 1.8125rem;
 }
 .calling-section p {
   margin-top: 20px;
   color: var(--muted-foreground);
-  font-size: 15px;
+  font-size: 1rem;
 }
 .worship-section {
   background: var(--soft-purple);
@@ -496,7 +496,7 @@ figcaption {
 }
 .worship-inner p {
   margin-top: 20px;
-  font-size: 15px;
+  font-size: 1rem;
 }
 .service-times {
   margin: 0;
@@ -522,11 +522,11 @@ figcaption {
   align-items: center;
 }
 .other-book h3 {
-  font-size: 28px;
+  font-size: 1.75rem;
   color: var(--deep);
 }
 .other-subtitle {
-  font-size: 17px;
+  font-size: 1.0625rem;
   color: var(--muted-foreground);
   margin-top: 10px;
 }
@@ -535,13 +535,21 @@ figcaption {
   text-align: center;
 }
 .not-found h1 {
-  font-size: 48px;
+  font-size: 3rem;
   color: var(--deep);
 }
 .not-found p {
   margin: 20px 0;
 }
+.error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
 .not-found .button {
+  border: 0;
+  cursor: pointer;
   background: var(--primary);
   color: var(--background);
 }
@@ -557,7 +565,7 @@ figcaption {
     gap: 35px;
   }
   .hero-copy h1 {
-    font-size: 63px;
+    font-size: 3.9375rem;
   }
   .hero-book {
     width: 270px;
@@ -592,16 +600,16 @@ figcaption {
   }
   .wordmark {
     text-align: center;
-    font-size: 22px;
+    font-size: 1.375rem;
   }
   .wordmark span {
-    font-size: 11px;
+    font-size: 0.875rem;
   }
   nav {
     gap: 23px;
   }
   nav a {
-    font-size: 13px;
+    font-size: 0.875rem;
   }
   .header-buy {
     padding: 4px 10px;
@@ -612,7 +620,7 @@ figcaption {
     gap: 45px;
   }
   .hero-copy h1 {
-    font-size: 62px;
+    font-size: 3.875rem;
   }
   .hero-copy {
     text-align: center;
@@ -622,10 +630,10 @@ figcaption {
     margin-right: auto;
   }
   .hero-subtitle {
-    font-size: 20px;
+    font-size: 1.25rem;
   }
   .hero-description {
-    font-size: 14px;
+    font-size: 1rem;
   }
   .purchase-buttons {
     justify-content: center;
@@ -637,7 +645,7 @@ figcaption {
     width: 255px;
   }
   .book-caption {
-    font-size: 11px;
+    font-size: 0.875rem;
   }
   .section-inner {
     padding-left: 24px;
@@ -655,10 +663,10 @@ figcaption {
     padding-bottom: 48px;
   }
   h2 {
-    font-size: 30px;
+    font-size: 1.875rem;
   }
   .learning-list li {
-    font-size: 14px;
+    font-size: 1rem;
     gap: 13px;
   }
   .author-photo {
@@ -666,7 +674,7 @@ figcaption {
     margin: auto;
   }
   .author-copy p {
-    font-size: 16px;
+    font-size: 1rem;
   }
   .closing-inner {
     padding: 48px 24px;
@@ -678,7 +686,7 @@ figcaption {
     width: 128px;
   }
   .closing-inner h2 {
-    font-size: 30px;
+    font-size: 1.875rem;
   }
   .footer-inner {
     flex-direction: column;
@@ -687,7 +695,9 @@ figcaption {
     gap: 18px;
   }
   .site-footer nav {
-    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 20px;
   }
   .footer-bottom {
     margin: 0 24px;
@@ -697,19 +707,19 @@ figcaption {
     padding: 17px 0 25px;
   }
   .about-hero h1 {
-    font-size: 45px;
+    font-size: 2.8125rem;
   }
   .about-photo {
     margin: auto;
   }
   .about-intro {
-    font-size: 19px;
+    font-size: 1.1875rem;
   }
   .worship-inner .text-link {
-    font-size: 13px;
+    font-size: 0.875rem;
   }
   .other-book h3 {
-    font-size: 26px;
+    font-size: 1.625rem;
   }
   .text-link {
     line-height: 1.6;
@@ -733,8 +743,7 @@ figcaption {
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/__l5e/assets-v1/8688fdf7-6ade-4627-84cf-541b53030393/noto-serif-400-normal.woff2")
-    format("woff2");
+  src: url("./assets/fonts/noto-serif-400-normal.woff2") format("woff2");
 }
 
 @font-face {
@@ -742,8 +751,7 @@ figcaption {
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url("/__l5e/assets-v1/f56e37ab-743c-45b6-abe2-9016fe53b111/noto-serif-400-italic.woff2")
-    format("woff2");
+  src: url("./assets/fonts/noto-serif-400-italic.woff2") format("woff2");
 }
 
 @font-face {
@@ -751,8 +759,7 @@ figcaption {
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("/__l5e/assets-v1/569dc76f-9cc4-4f52-a97d-a348c06544e5/noto-serif-500-normal.woff2")
-    format("woff2");
+  src: url("./assets/fonts/noto-serif-500-normal.woff2") format("woff2");
 }
 
 @font-face {
@@ -760,8 +767,7 @@ figcaption {
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/__l5e/assets-v1/78769627-cfac-434e-9c3b-ea9fd51e83be/open-sans-400-normal.woff2")
-    format("woff2");
+  src: url("./assets/fonts/open-sans-400-normal.woff2") format("woff2");
 }
 
 @font-face {
@@ -769,8 +775,7 @@ figcaption {
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("/__l5e/assets-v1/f9f223dd-0c7a-4f56-aadd-bfb3cd88147c/open-sans-600-normal.woff2")
-    format("woff2");
+  src: url("./assets/fonts/open-sans-600-normal.woff2") format("woff2");
 }
 
 .hero-description,
@@ -779,16 +784,17 @@ figcaption {
 .worship-inner p,
 .closing-inner p,
 .learning-heading p {
-  font-size: 16px;
+  font-size: 1rem;
 }
 @media (max-width: 700px) {
   .site-header nav {
     width: 100%;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 12px;
   }
   .site-header nav a {
-    font-size: 12px;
+    font-size: 0.875rem;
     white-space: nowrap;
   }
   .site-header .header-buy {
@@ -805,6 +811,6 @@ figcaption {
     gap: 8px;
   }
   .site-header .header-buy {
-    font-size: 11px;
+    font-size: 0.875rem;
   }
 }
