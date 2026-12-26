@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,11 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+# Project architecture
+
+- Use TanStack Start file routes with shared presentation in src/components; the root layout owns navigation and footer to keep both pages consistent.
+- Keep this book site static, without app-owned storage, sign-in, analytics or forms, to honor its privacy requirements.
+- Bundle Noto Serif and Open Sans locally and serve original uploaded images through Lovable asset pointers, avoiding external font requests and media copies in Git.
