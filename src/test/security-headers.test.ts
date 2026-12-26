@@ -25,6 +25,14 @@ describe("security headers", () => {
     expect(policy).not.toContain("unsafe-");
   });
 
+  it("allows no other site except the Cloudflare Web Analytics script", () => {
+    const policy = contentSecurityPolicy("abc");
+
+    expect(policy.match(/https?:[^\s;]+/g)).toEqual(["https://static.cloudflareinsights.com"]);
+    expect(policy).toMatch(/script-src [^;]*https:\/\/static\.cloudflareinsights\.com(;|$)/);
+    expect(policy).toContain("connect-src 'self';");
+  });
+
   it("creates a new nonce each time", () => {
     expect(createNonce()).not.toBe(createNonce());
   });

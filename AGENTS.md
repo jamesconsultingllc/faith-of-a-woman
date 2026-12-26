@@ -34,7 +34,7 @@ use the editor.
 # Project architecture
 
 - Use TanStack Start file routes with shared presentation in src/components; the root layout owns navigation and footer to keep both pages consistent.
-- Keep this book site static, without app-owned storage, sign-in, analytics or forms, to honor its privacy requirements.
+- Keep this book site static, without app-owned storage, sign-in or forms, to honor its privacy requirements. The only analytics allowed is Cloudflare Web Analytics, which Cloudflare adds to pages; add no tracking code to the repository.
 - Keep fonts and images as real files in src/assets and import them. Do not use Lovable asset pointers (`*.asset.json`, `/__l5e/` URLs): only Lovable hosting serves them, so they are missing on Cloudflare.
-- src/lib/security-headers.ts owns the Content Security Policy and security headers. Add no inline styles, inline event handlers or third-party scripts, fonts or images; the policy blocks them. Repeat any change to the shared headers in public/_headers.
+- src/lib/security-headers.ts owns the Content Security Policy and security headers. Add no inline styles, inline event handlers or third-party scripts, fonts or images; the policy blocks them. Its one third-party exception is the Cloudflare Web Analytics script. Repeat any change to the shared headers in public/_headers.
 - Meet WCAG 2.1 AA: 4.5:1 text contrast, 44px touch targets, visible focus, no text under 14px and body text of at least 16px.

@@ -16,10 +16,12 @@ export function createNonce(): string {
 
 // Inline scripts and styles run only with this response's nonce. Everything else must come from
 // this site, so a new third-party script, font, image or form has to be allowed here first.
+// The one exception is the Cloudflare Web Analytics script. Cloudflare adds it to pages under a
+// versioned path, so the policy allows its host. It reports to /cdn-cgi/rum on this site.
 export function contentSecurityPolicy(nonce: string): string {
   return [
     "default-src 'none'",
-    `script-src 'self' 'nonce-${nonce}'`,
+    `script-src 'self' 'nonce-${nonce}' https://static.cloudflareinsights.com`,
     `style-src 'self' 'nonce-${nonce}'`,
     "img-src 'self'",
     "font-src 'self'",
