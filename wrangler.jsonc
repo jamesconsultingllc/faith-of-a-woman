@@ -2,6 +2,9 @@
   // The build merges this file into .output/server/wrangler.json, which Wrangler deploys.
   // The name must match the Worker connected to this repository in Cloudflare.
   "name": "faith-of-a-woman",
+  // The site is served only from its own domain. Without this line, each deploy turns the
+  // workers.dev address back on, even when it is off in the dashboard.
+  "workers_dev": false,
   // Required by `wrangler preview`, which Cloudflare runs for every branch except main.
   "previews": {},
 }
