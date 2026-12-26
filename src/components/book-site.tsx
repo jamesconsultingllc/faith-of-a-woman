@@ -1,11 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, BookOpen } from "lucide-react";
-import book from "../assets/book-cover.asset.json";
-import portrait from "../assets/christine-rudy.asset.json";
+import bookImage from "../assets/book-cover.jpg";
+import portraitImage from "../assets/christine-rudy.webp";
 
-export const bookImage = book.url;
-export const portraitImage = portrait.url;
+export { bookImage, portraitImage };
 export const churchUrl = "https://www.kqdm.org";
+export function NewTabHint() {
+  return <span className="sr-only"> (opens in a new tab)</span>;
+}
 export function PurchaseButtons() {
   return (
     <div className="purchase-buttons">
@@ -17,6 +19,7 @@ export function PurchaseButtons() {
       >
         <BookOpen size={18} aria-hidden="true" />
         Buy the Kindle edition
+        <NewTabHint />
         <ArrowUpRight size={17} aria-hidden="true" />
       </a>
       <a
@@ -26,6 +29,7 @@ export function PurchaseButtons() {
         rel="noopener noreferrer"
       >
         Buy the paperback
+        <NewTabHint />
         <ArrowUpRight size={17} aria-hidden="true" />
       </a>
     </div>
@@ -56,6 +60,7 @@ export function SiteHeader() {
               rel="noopener noreferrer"
             >
               Buy on Amazon
+              <NewTabHint />
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </nav>
@@ -76,6 +81,7 @@ export function SiteFooter() {
           <Link to="/about">About Christine</Link>
           <a href={churchUrl} target="_blank" rel="noopener noreferrer">
             Visit the ministry
+            <NewTabHint />
             <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         </nav>
@@ -121,6 +127,7 @@ export function TextLink({ about = false }: { about?: boolean }) {
   ) : (
     <a className="text-link" href={churchUrl} target="_blank" rel="noopener noreferrer">
       Visit Kings and Queens Deliverance Ministries
+      <NewTabHint />
       <ArrowUpRight size={18} aria-hidden="true" />
     </a>
   );

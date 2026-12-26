@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { createNonce, withSecurityHeaders } from "./lib/security-headers";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -29,10 +30,16 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
   if (!isH3SwallowedErrorBody(body)) return response;
 
   console.error(consumeLastCapturedError() ?? new Error(`h3 swallowed SSR error: ${body}`));
-  return new Response(renderErrorPage(), {
+  return errorResponse();
+}
+
+function errorResponse(): Response {
+  const nonce = createNonce();
+  const page = new Response(renderErrorPage(nonce), {
     status: 500,
     headers: { "content-type": "text/html; charset=utf-8" },
   });
+  return withSecurityHeaders(page, nonce);
 }
 
 function isH3SwallowedErrorBody(body: string): boolean {
@@ -55,10 +62,7 @@ export default {
       return await normalizeCatastrophicSsrResponse(response);
     } catch (error) {
       console.error(error);
-      return new Response(renderErrorPage(), {
-        status: 500,
-        headers: { "content-type": "text/html; charset=utf-8" },
-      });
+      return errorResponse();
     }
   },
 };

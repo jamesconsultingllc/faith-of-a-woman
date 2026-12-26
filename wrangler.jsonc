@@ -1,0 +1,7 @@
+{
+  // The build merges this file into .output/server/wrangler.json, which Wrangler deploys.
+  // The name must match the Worker connected to this repository in Cloudflare.
+  "name": "faith-of-a-woman",
+  // Required by `wrangler preview`, which Cloudflare runs for every branch except main.
+  "previews": {},
+}
